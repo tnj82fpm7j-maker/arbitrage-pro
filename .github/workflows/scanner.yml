@@ -11,18 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Boersendaten-Abruftest
+      - name: Datenstruktur pruefen
         run: |
           set -e
           for market in DETR DGAT; do
-            echo "Teste $market"
-            curl --fail --silent --show-error \
-              --location --max-time 40 \
+            echo "=== $market ==="
+            curl -fsSL --max-time 40 \
               "https://mfs.deutsche-boerse.com/api/${market}-pretrade" \
               -o "${market}.json"
-            python3 -m json.tool "${market}.json" > /dev/null
-            echo "JSON erfolgreich empfangen"
-            wc -c "${market}.json"
+            python3 -m json.tool "${market}.json" > "${market}-pretty.txt"
+            head -c 2500 "${market}-pretty.txt"
+            echo
           done
-          echo "Abruftest erfolgreich"
-          date -u
