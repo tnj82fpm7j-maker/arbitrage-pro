@@ -9,17 +9,36 @@ permissions:
 jobs:
   scanner:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Datenstruktur pruefen
+      - name: Kursdaten untersuchen
         run: |
-          set -e
-          for market in DETR DGAT; do
-            echo "=== $market ==="
-            curl -fsSL --max-time 40 \
-              "https://mfs.deutsche-boerse.com/api/${market}-pretrade" \
-              -o "${market}.json"
-            python3 -m json.tool "${market}.json" > "${market}-pretty.txt"
-            head -c 2500 "${market}-pretty.txt"
-            echo
-          done
+          python3 - <<'PY'
+          import urllib.request
+          import json
+          import gzip
+          import re
+
+          base = "https://mfs.deutsche-boerse.com/api/"
+          for market in ["DETR", "DGAT"]:
+              print("===", market, "===", flush=True)
+              raw = urllib.request.urlopen(
+                  base + market + "-pretrade",
+                  timeout=40
+              ).read().decode()
+              files = re.findall(
+                  market + r"-pretrade-[\w-]+\.json\.gz",
+                  raw
+              )
+              if not files:
+                  raise RuntimeError("Keine Dateien gefunden")
+              latest = sorted(files, reverse=True)[0]
+              print("Datei:", latest, flush=True)
+              data = urllib.request.urlopen(
+                  base + latest, timeout=40
+              ).read()
+              content = gzip.decompress(data).decode()
+              print("Entpackte Bytes:", len(content))
+              print("Datenprobe:")
+              print(content[:1800])
+          PY
