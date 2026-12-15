@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Kursdaten untersuchen
+      - name: Minutendaten untersuchen
         run: |
           python3 - <<'PY'
           import urllib.request
@@ -20,25 +20,42 @@ jobs:
           import re
 
           base = "https://mfs.deutsche-boerse.com/api/"
+
           for market in ["DETR", "DGAT"]:
               print("===", market, "===", flush=True)
+
               raw = urllib.request.urlopen(
                   base + market + "-pretrade",
                   timeout=40
-              ).read().decode()
-              files = re.findall(
-                  market + r"-pretrade-[\w-]+\.json\.gz",
-                  raw
-              )
-              if not files:
-                  raise RuntimeError("Keine Dateien gefunden")
-              latest = sorted(files, reverse=True)[0]
-              print("Datei:", latest, flush=True)
-              data = urllib.request.urlopen(
-                  base + latest, timeout=40
               ).read()
-              content = (gzip.decompress(data) if data.startswith(b'\x1f\x8b') else data).decode()
-              print("Entpackte Bytes:", len(content))
+
+              index = json.loads(raw)
+              files = [
+                  f for f in index["CurrentFiles"]
+                  if re.fullmatch(
+                      market + r"-pretrade-\d{4}-\d{2}-\d{2}T\d{2}_\d{2}\.json\.gz",
+                      f
+                  )
+              ]
+
+              if not files:
+                  raise RuntimeError("Keine Minutendateien gefunden")
+
+              latest = max(files)
+              print("Minutendatei:", latest)
+
+              data = urllib.request.urlopen(
+                  base + latest,
+                  timeout=40
+              ).read()
+
+              if data.startswith(b"\x1f\x8b"):
+                  data = gzip.decompress(data)
+
+              content = data.decode("utf-8-sig")
               print("Datenprobe:")
-              print(content[:1800])
+              print(content[:2000])
+
+              if "CurrentFiles" in content[:2000]:
+                  raise RuntimeError("Noch immer Dateiverzeichnis statt Kursdaten")
           PY
