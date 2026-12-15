@@ -188,3 +188,31 @@ async function tick(){if(busy||!active)return;busy=true;try{const s=settings();s
 e('manual22').onclick=async()=>{if(busy)return;busy=true;try{const x=e('x22').files[0],y=e('t22').files[0];if(!x||!y||!stamp(x.name)||stamp(x.name)!==stamp(y.name))throw Error('Zwei Dateien derselben UTC-Minute wählen');await run(x,y,settings());}catch(err){status(err.message)}finally{busy=false}};e('auto22').onclick=()=>{if(active)return;active=true;tick();timer=setInterval(tick,120000)};e('stop22').onclick=()=>{active=false;clearInterval(timer);status('Automatik gestoppt; laufender Abruf kann noch enden.');};
 })();
 </script>
+<script>
+(() => {
+  const panel = document.createElement("section");
+  panel.innerHTML = `
+    <h2>Arbitrage Pro 2.3</h2>
+    <p>Echte, zeitverzoegerte Boersendaten</p>
+    <button id="refresh23">Ergebnisse aktualisieren</button>
+    <pre id="results23">Warte auf Scanner-Daten...</pre>
+  `;
+  document.body.prepend(panel);
+
+  async function load23() {
+    const out = document.getElementById("results23");
+    try {
+      const r = await fetch("results.json?t=" + Date.now());
+      if (!r.ok) throw new Error("Keine Daten");
+      const data = await r.json();
+      out.textContent = JSON.stringify(data, null, 2);
+    } catch (e) {
+      out.textContent = "Noch keine Scanner-Ergebnisse vorhanden.";
+    }
+  }
+
+  document.getElementById("refresh23").onclick = load23;
+  load23();
+  setInterval(load23, 60000);
+})();
+</script>
