@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents:     write
 
 jobs:
   scanner:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - name: Arbitrage berechnen
         run: |
           python3 - <<'PY'
@@ -158,6 +159,14 @@ jobs:
 
           for row in results[:20]:
               print(json.dumps(row))
-
+          with open("results.json", "w") as f:
+              json.dump(results[:20], f, indent=2)
           print("SCAN ABGESCHLOSSEN")
           PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Scanner Ergebnisse aktualisieren"
+            git push
+          fi
