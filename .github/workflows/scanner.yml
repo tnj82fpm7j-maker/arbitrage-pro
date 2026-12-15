@@ -37,7 +37,7 @@ jobs:
               data = urllib.request.urlopen(
                   base + latest, timeout=40
               ).read()
-              content = gzip.decompress(data).decode()
+              content = (gzip.decompress(data) if data.startswith(b'\x1f\x8b') else data).decode()
               print("Entpackte Bytes:", len(content))
               print("Datenprobe:")
               print(content[:1800])
