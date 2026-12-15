@@ -3,7 +3,7 @@ name: Arbitrage Pro 2.3
 on:
   workflow_dispatch:
   schedule:
-        - cron: '2-59/5 * * * 1-5'
+        - cron: '2-59/5 * * * *'
 permissions:
   contents:     write
 
