@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Minutendaten untersuchen
+      - name: Kursdaten herunterladen
         run: |
           python3 - <<'PY'
           import urllib.request
@@ -39,23 +39,25 @@ jobs:
               ]
 
               if not files:
-                  raise RuntimeError("Keine Minutendateien gefunden")
+                  raise RuntimeError("Keine Minutendateien")
 
               latest = max(files)
-              print("Minutendatei:", latest)
+              url = base + "download/" + latest
+              print("Download:", url, flush=True)
 
               data = urllib.request.urlopen(
-                  base + latest,
-                  timeout=40
+                  url, timeout=60
               ).read()
 
               if data.startswith(b"\x1f\x8b"):
                   data = gzip.decompress(data)
 
               content = data.decode("utf-8-sig")
-              print("Datenprobe:")
-              print(content[:2000])
 
               if "CurrentFiles" in content[:2000]:
-                  raise RuntimeError("Noch immer Dateiverzeichnis statt Kursdaten")
+                  raise RuntimeError("Dateiverzeichnis statt Kursdaten")
+
+              print("Bytes:", len(data))
+              print("Kursdatenprobe:")
+              print(content[:2000])
           PY
