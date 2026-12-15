@@ -9,55 +9,155 @@ permissions:
 jobs:
   scanner:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Kursdaten herunterladen
+      - name: Arbitrage berechnen
         run: |
           python3 - <<'PY'
           import urllib.request
           import json
           import gzip
           import re
+          import io
 
           base = "https://mfs.deutsche-boerse.com/api/"
+          budget = 1000
+          fees = 2.00
 
-          for market in ["DETR", "DGAT"]:
-              print("===", market, "===", flush=True)
-
+          def files(market):
               raw = urllib.request.urlopen(
                   base + market + "-pretrade",
                   timeout=40
               ).read()
-
-              index = json.loads(raw)
-              files = [
-                  f for f in index["CurrentFiles"]
-                  if re.fullmatch(
-                      market + r"-pretrade-\d{4}-\d{2}-\d{2}T\d{2}_\d{2}\.json\.gz",
-                      f
+              data = json.loads(raw)
+              result = {}
+              for name in data["CurrentFiles"]:
+                  match = re.fullmatch(
+                      market + r"-pretrade-(\d{4}-\d{2}-\d{2}T\d{2}_\d{2})\.json\.gz",
+                      name
                   )
-              ]
+                  if match:
+                      result[match.group(1)] = name
+              return result
 
-              if not files:
-                  raise RuntimeError("Keine Minutendateien")
+          xfiles = files("DETR")
+          tfiles = files("DGAT")
+          common = sorted(set(xfiles) & set(tfiles))
+          if not common:
+              raise RuntimeError("Keine gemeinsame Kursminute")
 
-              latest = max(files)
-              url = base + "download/" + latest
-              print("Download:", url, flush=True)
+          minute = common[-1]
+          print("Kursminute UTC:", minute, flush=True)
 
-              data = urllib.request.urlopen(
-                  url, timeout=60
-              ).read()
+          def load(filename, venues):
+              url = base + "download/" + filename
+              print("Download:", filename, flush=True)
+              result = {}
 
-              if data.startswith(b"\x1f\x8b"):
-                  data = gzip.decompress(data)
+              with urllib.request.urlopen(url, timeout=90) as response:
+                  stream = io.BufferedReader(response)
+                  if stream.peek(2)[:2] == b"\x1f\x8b":
+                      stream = gzip.GzipFile(fileobj=stream)
 
-              content = data.decode("utf-8-sig")
+                  for line in stream:
+                      if not line.strip():
+                          continue
+                      row = json.loads(line)
 
-              if "CurrentFiles" in content[:2000]:
-                  raise RuntimeError("Dateiverzeichnis statt Kursdaten")
+                      if row.get("venue") not in venues:
+                          continue
+                      if row.get("priceCurrency") != "EUR":
+                          continue
+                      if row.get("priceNotation") != "MONE":
+                          continue
 
-              print("Bytes:", len(data))
-              print("Kursdatenprobe:")
-              print(content[:2000])
+                      isin = row.get("instrumentIdentificationCode")
+                      if not isin:
+                          continue
+
+                      key = (isin, row["venue"])
+                      stamp = row.get("publicationDateAndTime", "")
+
+                      if key in result and result[key]["time"] > stamp:
+                          continue
+
+                      side = row.get("side") or {}
+                      bids = [
+                          q for q in side.get("BUYI", [])
+                          if q.get("price", 0) > 0
+                          and q.get("quantity", 0) > 0
+                      ]
+                      asks = [
+                          q for q in side.get("SELL", [])
+                          if q.get("price", 0) > 0
+                          and q.get("quantity", 0) > 0
+                      ]
+
+                      result[key] = {
+                          "bid": max(bids, key=lambda q: q["price"]) if bids else None,
+                          "ask": min(asks, key=lambda q: q["price"]) if asks else None,
+                          "time": stamp,
+                          "phase": row.get("tradingSystemPhase")
+                      }
+
+              print("Kursdatensaetze:", len(result), flush=True)
+              return result
+
+          xetra = load(xfiles[minute], {"XETR", "XETB"})
+          tradegate = load(tfiles[minute], {"XGAT"})
+
+          results = []
+          compared = 0
+
+          def compare(isin, buyvenue, sellvenue, buy, sell):
+              ask = buy["ask"]
+              bid = sell["bid"]
+              if not ask or not bid:
+                  return
+
+              qty = int(min(
+                  budget / ask["price"],
+                  ask["quantity"],
+                  bid["quantity"]
+              ))
+
+              if qty < 1:
+                  return
+
+              gross = (bid["price"] - ask["price"]) * qty
+              net = gross - fees
+
+              if net > 0:
+                  results.append({
+                      "isin": isin,
+                      "buy": buyvenue,
+                      "sell": sellvenue,
+                      "ask": ask["price"],
+                      "bid": bid["price"],
+                      "quantity": qty,
+                      "net": round(net, 2),
+                      "buy_time": buy["time"],
+                      "sell_time": sell["time"],
+                      "buy_phase": buy["phase"],
+                      "sell_phase": sell["phase"]
+                  })
+
+          for (isin, venue), x in xetra.items():
+              t = tradegate.get((isin, "XGAT"))
+              if not t:
+                  continue
+              compared += 1
+              compare(isin, venue, "XGAT", x, t)
+              compare(isin, "XGAT", venue, t, x)
+
+          results.sort(key=lambda r: r["net"], reverse=True)
+
+          print("Verglichene Kurspaare:", compared)
+          print("Theoretische Chancen:", len(results))
+          print("TOP 20 - ZEITVERZOEGERTE DATEN")
+
+          for row in results[:20]:
+              print(json.dumps(row))
+
+          print("SCAN ABGESCHLOSSEN")
           PY
