@@ -1,15 +1,1 @@
-[
-  {
-    "isin": "GB00BN7SWP63",
-    "buy": "XGAT",
-    "sell": "XETB",
-    "ask": 22.74,
-    "bid": 22.79,
-    "quantity": 43,
-    "net": 0.15,
-    "buy_time": "2026-12-15T20:02:45.361257000Z",
-    "sell_time": "2026-12-15T20:02:56.526964264Z",
-    "buy_phase": "SIAU",
-    "sell_phase": "OMST"
-  }
-]
+[]
