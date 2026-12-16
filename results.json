@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "isin": "FR0000121147",
+    "buy": "XGAT",
+    "sell": "XETB",
+    "ask": 8.51,
+    "bid": 8.532,
+    "quantity": 117,
+    "net": 0.57,
+    "buy_time": "2026-12-16T08:11:57.191739000Z",
+    "sell_time": "2026-12-16T08:11:59.981385000Z",
+    "buy_phase": "SIAU",
+    "sell_phase": "COTR"
+  }
+]
