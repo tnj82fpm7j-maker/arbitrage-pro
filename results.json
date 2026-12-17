@@ -1,14 +1,27 @@
 [
   {
-    "isin": "US2528281080",
+    "isin": "US5341871094",
     "buy": "XETB",
     "sell": "XGAT",
-    "ask": 97.5,
-    "bid": 99,
-    "quantity": 10,
-    "net": 13.0,
-    "buy_time": "2026-12-17T19:26:10.990792407Z",
-    "sell_time": "2026-12-17T19:26:11.748114000Z",
+    "ask": 34.39,
+    "bid": 35.15,
+    "quantity": 29,
+    "net": 20.04,
+    "buy_time": "2026-12-17T20:01:58.764202089Z",
+    "sell_time": "2026-12-17T20:01:58.731003000Z",
+    "buy_phase": "OMST",
+    "sell_phase": "SIAU"
+  },
+  {
+    "isin": "GB0005405286",
+    "buy": "XETB",
+    "sell": "XGAT",
+    "ask": 14.168,
+    "bid": 14.21,
+    "quantity": 70,
+    "net": 0.94,
+    "buy_time": "2026-12-17T20:01:55.460733107Z",
+    "sell_time": "2026-12-17T20:01:58.192547000Z",
     "buy_phase": "OMST",
     "sell_phase": "SIAU"
   }
