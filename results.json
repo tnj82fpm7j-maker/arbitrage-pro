@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "isin": "CH1335392721",
+    "buy": "XETB",
+    "sell": "XGAT",
+    "ask": 195.0,
+    "bid": 195.7,
+    "quantity": 5,
+    "net": 1.5,
+    "buy_time": "2026-12-17T08:31:37.895195000Z",
+    "sell_time": "2026-12-17T08:31:45.959739000Z",
+    "buy_phase": "COTR",
+    "sell_phase": "SIAU"
+  }
+]
