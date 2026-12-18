@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "isin": "US8200144058",
+    "buy": "XGAT",
+    "sell": "XETB",
+    "ask": 3.801,
+    "bid": 3.8305,
+    "quantity": 138,
+    "net": 2.07,
+    "buy_time": "2026-12-18T07:26:59.833227000Z",
+    "sell_time": "2026-12-18T07:26:59.856508889Z",
+    "buy_phase": "SIAU",
+    "sell_phase": "OMST"
+  }
+]
