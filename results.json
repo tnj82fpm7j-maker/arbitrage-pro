@@ -4,38 +4,12 @@
     "buy": "XETB",
     "sell": "XGAT",
     "ask": 73.16,
-    "bid": 75.94,
+    "bid": 76.15,
     "quantity": 13,
-    "net": 34.14,
-    "buy_time": "2026-12-18T20:06:53.724804800Z",
-    "sell_time": "2026-12-18T20:06:53.181035000Z",
+    "net": 36.87,
+    "buy_time": "2026-12-18T20:43:53.521596125Z",
+    "sell_time": "2026-12-18T20:43:52.503974000Z",
     "buy_phase": "OMST",
     "sell_phase": "SIAU"
-  },
-  {
-    "isin": "US0162551016",
-    "buy": "XETB",
-    "sell": "XGAT",
-    "ask": 134.4,
-    "bid": 135.6,
-    "quantity": 7,
-    "net": 6.4,
-    "buy_time": "2026-12-18T20:06:44.274331129Z",
-    "sell_time": "2026-12-18T20:06:42.441571000Z",
-    "buy_phase": "OMST",
-    "sell_phase": "SIAU"
-  },
-  {
-    "isin": "US1258961002",
-    "buy": "XGAT",
-    "sell": "XETB",
-    "ask": 64.42,
-    "bid": 64.8,
-    "quantity": 15,
-    "net": 3.7,
-    "buy_time": "2026-12-18T20:06:53.920812000Z",
-    "sell_time": "2026-12-18T20:06:54.708553439Z",
-    "buy_phase": "SIAU",
-    "sell_phase": "OMST"
   }
 ]
