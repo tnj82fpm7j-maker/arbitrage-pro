@@ -1,15 +1,1 @@
-[
-  {
-    "isin": "US83088M1027",
-    "buy": "XETB",
-    "sell": "XGAT",
-    "ask": 73.16,
-    "bid": 76.15,
-    "quantity": 13,
-    "net": 36.87,
-    "buy_time": "2026-12-18T20:43:53.521596125Z",
-    "sell_time": "2026-12-18T20:43:52.503974000Z",
-    "buy_phase": "OMST",
-    "sell_phase": "SIAU"
-  }
-]
+[]
