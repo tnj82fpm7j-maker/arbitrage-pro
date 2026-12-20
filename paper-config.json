@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "limit": 5000,
+  "fee": 2,
+  "minimum": 0.5,
+  "age": 120,
+  "gap": 60,
+  "continuous": false
+}
