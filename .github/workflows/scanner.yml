@@ -23,7 +23,7 @@ jobs:
           import io
 
           base = "https://mfs.deutsche-boerse.com/api/"
-          budget = 1000
+          budget = 5000
           fees = 2.00
 
           def files(market):
@@ -118,7 +118,7 @@ jobs:
                   return
 
               qty = int(min(
-                  budget / ask["price"],
+                  (budget - fees) / ask["price"],
                   ask["quantity"],
                   bid["quantity"]
               ))
