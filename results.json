@@ -1,15 +1,54 @@
 [
   {
-    "isin": "GB00B63H8491",
+    "isin": "GB0007099541",
+    "buy": "XETB",
+    "sell": "XGAT",
+    "ask": 11.475,
+    "bid": 11.505,
+    "quantity": 435,
+    "net": 11.05,
+    "buy_time": "2026-12-23T12:13:18.597753000Z",
+    "sell_time": "2026-12-23T12:13:16.458024000Z",
+    "buy_phase": "COTR",
+    "sell_phase": "SIAU"
+  },
+  {
+    "isin": "US29786A1060",
+    "buy": "XETB",
+    "sell": "XGAT",
+    "ask": 69.94,
+    "bid": 70.02,
+    "quantity": 71,
+    "net": 3.68,
+    "buy_time": "2026-12-23T12:13:56.018688153Z",
+    "sell_time": "2026-12-23T12:13:18.182847000Z",
+    "buy_phase": "COTR",
+    "sell_phase": "SIAU"
+  },
+  {
+    "isin": "NL0000379121",
     "buy": "XGAT",
     "sell": "XETB",
-    "ask": 17.83,
-    "bid": 17.856,
-    "quantity": 280,
-    "net": 5.28,
-    "buy_time": "2026-12-23T11:32:36.835787000Z",
-    "sell_time": "2026-12-23T11:32:37.067525000Z",
+    "ask": 42.93,
+    "bid": 42.99,
+    "quantity": 47,
+    "net": 0.82,
+    "buy_time": "2026-12-23T12:13:30.589158000Z",
+    "sell_time": "2026-12-23T12:13:30.611912000Z",
     "buy_phase": "SIAU",
     "sell_phase": "COTR"
+  },
+  {
+    "isin": "GB0002374006",
+    "buy": "XETB",
+    "sell": "XGAT",
+    "ask": 22.76,
+    "bid": 22.77,
+    "quantity": 219,
+    "net": 0.19,
+    "buy_time": "2026-12-23T12:13:38.049817000Z",
+    "sell_time": "2026-12-23T12:13:37.845186000Z",
+    "buy_phase": "COTR",
+    "sell_phase": "SIAU"
   }
 ]
