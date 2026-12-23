@@ -1,15 +1,1 @@
-[
-  {
-    "isin": "US90353W1036",
-    "buy": "XETB",
-    "sell": "XGAT",
-    "ask": 777,
-    "bid": 780.5,
-    "quantity": 6,
-    "net": 19.0,
-    "buy_time": "2026-12-23T07:27:04.120900424Z",
-    "sell_time": "2026-12-23T07:27:55.043022000Z",
-    "buy_phase": "OMST",
-    "sell_phase": "SIAU"
-  }
-]
+[]
