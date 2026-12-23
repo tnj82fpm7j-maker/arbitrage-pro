@@ -1,15 +1,15 @@
 [
   {
-    "isin": "FR00140182K6",
-    "buy": "XGAT",
-    "sell": "XETB",
-    "ask": 11.616,
-    "bid": 11.66,
-    "quantity": 50,
-    "net": 0.2,
-    "buy_time": "2026-12-23T10:04:53.878422000Z",
-    "sell_time": "2026-12-23T10:04:53.903535000Z",
-    "buy_phase": "SIAU",
-    "sell_phase": "COTR"
+    "isin": "GB00BSZBP530",
+    "buy": "XETB",
+    "sell": "XGAT",
+    "ask": 60.34,
+    "bid": 60.38,
+    "quantity": 82,
+    "net": 1.28,
+    "buy_time": "2026-12-23T10:51:57.003206000Z",
+    "sell_time": "2026-12-23T10:51:56.983664000Z",
+    "buy_phase": "COTR",
+    "sell_phase": "SIAU"
   }
 ]
