@@ -1,15 +1,1 @@
-[
-  {
-    "isin": "US26441C2044",
-    "buy": "XGAT",
-    "sell": "XETB",
-    "ask": 120.95,
-    "bid": 121.05,
-    "quantity": 41,
-    "net": 2.1,
-    "buy_time": "2026-12-29T11:41:59.457128000Z",
-    "sell_time": "2026-12-29T11:41:59.488213000Z",
-    "buy_phase": "SIAU",
-    "sell_phase": "COTR"
-  }
-]
+[]
