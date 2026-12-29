@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "isin": "SE0000115446",
+    "buy": "XGAT",
+    "sell": "XETB",
+    "ask": 31.39,
+    "bid": 31.41,
+    "quantity": 159,
+    "net": 1.18,
+    "buy_time": "2026-12-29T13:33:30.367106000Z",
+    "sell_time": "2026-12-29T13:33:31.795885000Z",
+    "buy_phase": "SIAU",
+    "sell_phase": "COTR"
+  }
+]
