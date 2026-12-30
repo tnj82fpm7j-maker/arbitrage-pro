@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "isin": "SE0020050417",
+    "buy": "XGAT",
+    "sell": "XETB",
+    "ask": 40.5,
+    "bid": 41.0,
+    "quantity": 123,
+    "net": 59.5,
+    "buy_time": "2026-12-30T08:18:57.364656000Z",
+    "sell_time": "2026-12-30T08:18:57.394130000Z",
+    "buy_phase": "SIAU",
+    "sell_phase": "COTR"
+  }
+]
